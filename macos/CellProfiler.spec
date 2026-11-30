@@ -16,6 +16,25 @@ datas += PyInstaller.utils.hooks.collect_data_files("javabridge")
 datas += PyInstaller.utils.hooks.collect_data_files("prokaryote")
 datas += PyInstaller.utils.hooks.collect_data_files("skimage.io._plugins")
 
+for distribution_name in [
+    "imageio",
+    "scikit-image",
+    "tifffile",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "centrosome",
+    "CellProfiler",
+    "cellprofiler-core",
+    "cellprofiler_core",
+    "python-bioformats",
+    "javabridge",
+]:
+    try:
+        datas += PyInstaller.utils.hooks.copy_metadata(distribution_name)
+    except Exception:
+        print("WARNING: no metadata for %s" % distribution_name)
+
 datas += [
     ("./CellProfiler/cellprofiler/data/images/*", "cellprofiler/data/images"),
     ("./CellProfiler/cellprofiler/data/icons/*", "cellprofiler/data/icons"),
